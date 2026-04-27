@@ -10,25 +10,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Core Components
 
-- **`pkg/scribe.go`**: Main printer implementation
+- **`scribe.go`**: Main printer implementation
   - `Printer` interface defines the public API (`Print`, `AssertNoErr`, `Debugf`)
   - `printer` struct manages output writers, debug state, and context injection
   - Buffer pooling via `sync.Pool` minimizes allocations
   - Static and dynamic context allow injecting metadata (app name, timestamp) into every log event
 
-- **`pkg/json.go`**: Custom JSON marshaling
+- **`json.go`**: Custom JSON marshaling
   - Wraps `github.com/goccy/go-json` for performance
   - Automatically injects `"event"` field if missing
   - Appends static context (e.g., `"app":"myapp"`) and dynamic context (e.g., timestamp) to every JSON object
   - Modifies JSON bytes directly to avoid re-marshaling
 
-- **`pkg/event.go`**: Event naming and introspection
+- **`event.go`**: Event naming and introspection
   - `hasEventKey()` checks if struct/map has an "event" field (cached per type)
   - `getEventName()` auto-generates event names from struct type names (e.g., `EventFooBar` → `"foo_bar"`)
   - Supports `EventName() string` method for custom event names
   - Caching via `sync.RWMutex` and `map[reflect.Type]` reduces reflection overhead
 
-- **`pkg/camelcase.go`**: CamelCase splitting utility
+- **`camelcase.go`**: CamelCase splitting utility
   - Used by `makeEventName()` to convert `MyClass` → `["My", "Class"]`
   - Handles edge cases: digits, unicode, acronyms (e.g., `PDFLoader` → `["PDF", "Loader"]`)
 
@@ -36,23 +36,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Testing
 ```bash
-go test ./...              # Run all tests
-go test -v ./pkg           # Verbose test output
-go test -race ./...        # Run with race detector
+go test .                  # Run all tests
+go test -v .               # Verbose test output
+go test -race .            # Run with race detector
+go test -bench=. -benchmem # Run benchmarks
 ```
 
 ### Building
 ```bash
-go build ./...             # Build all packages
+go build .                 # Build package
 go mod vendor              # Vendor dependencies
 go mod tidy                # Clean dependencies
 ```
 
 ### Linting
 ```bash
-gofmt -l -w ./pkg          # Format code
-go vet ./...               # Static analysis
-goimports -w ./pkg         # Organize imports
+gofmt -l -w .              # Format code
+go vet .                   # Static analysis
+goimports -w .             # Organize imports
 ```
 
 ## Development Notes

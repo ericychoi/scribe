@@ -1,6 +1,6 @@
 # scribe
 
-Fast, zero-allocation structured JSON logging for Go.
+Fast, zero-allocation structured JSON logger for Go for event-based logging.
 
 ## Features
 
@@ -120,3 +120,6 @@ Struct logging has zero allocations. Maps allocate due to reflection overhead.
 ## License
 
 MIT
+
+## TODO
+* use sync.Map

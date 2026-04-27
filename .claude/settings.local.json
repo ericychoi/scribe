@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(goimports -w ./pkg/scribe_test.go ./pkg/scribe.go)"
+      "Bash(goimports -w ./pkg/scribe_test.go ./pkg/scribe.go)",
+      "Bash(cd /Users/ericchoi/github/scribe/example && go mod init example && go mod edit -replace github.com/ericychoi/scribe=/Users/ericchoi/github/scribe && go mod tidy)",
+      "Bash(cd /Users/ericchoi/github/scribe && mv pkg/*.go . && rmdir pkg)"
     ]
   }
 }
